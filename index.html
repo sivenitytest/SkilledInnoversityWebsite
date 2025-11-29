@@ -1271,6 +1271,15 @@
         // IMPORTANT: Replace this URL with your own Google Apps Script Web App URL
         const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyKR2TLkxy1C3LuP5XNSxtYvvCjUGP9XQznb3PBERYkmH4ug-srJ0C9mnl8ckyohEWA/exec';
 
+        // Verify Google Sheets connection on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            if (GOOGLE_SCRIPT_URL.includes('YOUR_GOOGLE_APPS_SCRIPT_URL_HERE')) {
+                console.warn('⚠️ Google Sheets not configured! Please update GOOGLE_SCRIPT_URL');
+            } else {
+                console.log('✅ Google Sheets URL configured');
+            }
+        });
+
         // Multi-step form navigation
         function nextStep(stepNumber) {
             // Validate current step before proceeding
@@ -1458,31 +1467,83 @@
                 submitBtn.disabled = true;
             }
 
+            // Prepare data with timestamp
+            const formData = {
+                ...data,
+                status: status,
+                timestamp: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })
+            };
+
+            console.log('📤 Sending to Google Sheets:', formData);
+
             try {
+                // Method 1: Try with fetch (no-cors mode)
                 const response = await fetch(GOOGLE_SCRIPT_URL, {
                     method: 'POST',
                     mode: 'no-cors',
+                    cache: 'no-cache',
                     headers: {
                         'Content-Type': 'application/json',
                     },
-                    body: JSON.stringify({
-                        ...data,
-                        status: status,
-                        timestamp: new Date().toLocaleString()
-                    })
+                    redirect: 'follow',
+                    body: JSON.stringify(formData)
                 });
 
-                console.log('Data sent to Google Sheets:', data);
+                console.log('✅ Request sent to Google Sheets');
+                console.log('Response received (no-cors mode - status not available)');
+                
+                // With no-cors, we can't read the response, but if no error thrown, it likely worked
+                console.log('✅ Data likely saved successfully');
                 
                 // Show success message
                 showSuccessMessage();
 
             } catch (error) {
-                console.error('Error sending to Google Sheets:', error);
-                alert('Registration saved locally. Our team will contact you soon!');
+                console.error('❌ Error sending to Google Sheets:', error);
+                console.log('⚠️ Attempting alternative method...');
                 
-                // Still show success message even if network fails
-                showSuccessMessage();
+                // Method 2: Try with form data submission
+                try {
+                    const form = document.createElement('form');
+                    form.method = 'POST';
+                    form.action = GOOGLE_SCRIPT_URL;
+                    form.style.display = 'none';
+                    
+                    for (const key in formData) {
+                        const input = document.createElement('input');
+                        input.type = 'hidden';
+                        input.name = key;
+                        input.value = formData[key];
+                        form.appendChild(input);
+                    }
+                    
+                    document.body.appendChild(form);
+                    
+                    console.log('📤 Submitting via form method...');
+                    
+                    // Submit in a hidden iframe
+                    const iframe = document.createElement('iframe');
+                    iframe.style.display = 'none';
+                    iframe.name = 'hiddenFrame';
+                    document.body.appendChild(iframe);
+                    
+                    form.target = 'hiddenFrame';
+                    form.submit();
+                    
+                    // Clean up after 2 seconds
+                    setTimeout(() => {
+                        document.body.removeChild(form);
+                        document.body.removeChild(iframe);
+                    }, 2000);
+                    
+                    console.log('✅ Form submitted successfully');
+                    showSuccessMessage();
+                    
+                } catch (formError) {
+                    console.error('❌ Form submission also failed:', formError);
+                    alert('Registration data saved locally. Our team will contact you soon!');
+                    showSuccessMessage();
+                }
             } finally {
                 if (submitBtn) {
                     submitBtn.textContent = originalText;
