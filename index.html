@@ -1268,16 +1268,13 @@
         let registrationData = {};
 
         // Google Sheets Configuration
-        // IMPORTANT: Replace this URL with your own Google Apps Script Web App URL
-        const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyKR2TLkxy1C3LuP5XNSxtYvvCjUGP9XQznb3PBERYkmH4ug-srJ0C9mnl8ckyohEWA/exec';
+        // Updated with your latest deployment URL
+        const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyMiJOcsslUq7tw7Vlz-tQlOkyxjcyYkWdSqMUhtSRMIYBxStzZnLaxrIOTTSbHdQ4B/exec';
 
         // Verify Google Sheets connection on page load
         window.addEventListener('DOMContentLoaded', () => {
-            if (GOOGLE_SCRIPT_URL.includes('YOUR_GOOGLE_APPS_SCRIPT_URL_HERE')) {
-                console.warn('⚠️ Google Sheets not configured! Please update GOOGLE_SCRIPT_URL');
-            } else {
-                console.log('✅ Google Sheets URL configured');
-            }
+            console.log('✅ Google Sheets URL configured');
+            console.log('🔗 Using URL:', GOOGLE_SCRIPT_URL);
         });
 
         // Multi-step form navigation
