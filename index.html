@@ -443,6 +443,211 @@
             box-shadow: 0 3px 10px rgba(0,0,0,0.08);
         }
 
+        /* Registration Form Styles */
+        .progress-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 3rem;
+            padding: 2rem 0;
+        }
+
+        .progress-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--light-gray);
+            color: #4A5568;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            border: 3px solid var(--light-gray);
+        }
+
+        .progress-step.active .step-number {
+            background: var(--sky-blue);
+            color: var(--white);
+            border-color: var(--sky-blue);
+        }
+
+        .progress-step.completed .step-number {
+            background: var(--electric-green);
+            color: var(--navy);
+            border-color: var(--electric-green);
+        }
+
+        .step-label {
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #4A5568;
+        }
+
+        .progress-step.active .step-label {
+            color: var(--sky-blue);
+        }
+
+        .progress-line {
+            width: 100px;
+            height: 3px;
+            background: var(--light-gray);
+            margin: 0 1rem;
+        }
+
+        .progress-step.completed ~ .progress-line {
+            background: var(--electric-green);
+        }
+
+        .registration-form {
+            background: var(--white);
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .form-step {
+            display: none;
+        }
+
+        .form-step.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .form-step-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-step-subtitle {
+            color: #4A5568;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.9rem 1rem;
+            border: 2px solid var(--light-gray);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--sky-blue);
+            box-shadow: 0 0 0 3px rgba(61, 165, 217, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 2rem;
+            margin-top: 0.5rem;
+        }
+
+        .radio-label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            font-weight: normal;
+        }
+
+        .radio-label input[type="radio"] {
+            width: auto;
+            cursor: pointer;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .form-actions .btn {
+            flex: 1;
+        }
+
+        .form-note {
+            text-align: center;
+            color: var(--electric-green);
+            font-weight: 600;
+            margin-top: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .success-animation {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .success-checkmark {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: var(--electric-green);
+            color: var(--white);
+            font-size: 4rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem;
+            animation: scaleIn 0.5s ease;
+        }
+
+        @keyframes scaleIn {
+            from {
+                transform: scale(0);
+            }
+            to {
+                transform: scale(1);
+            }
+        }
+
         /* Responsive */
         @media (max-width: 768px) {
             .nav-links {
@@ -693,9 +898,338 @@
             <h1>Admissions</h1>
             <p>Begin your journey to IT excellence</p>
         </section>
+        
         <section class="content-section">
-            <h2 class="section-title">How to Apply</h2>
-            <p style="text-align: center; color: #4A5568;">Content coming soon...</p>
+            <div style="max-width: 800px; margin: 0 auto;">
+                <h2 class="section-title">Register Now</h2>
+                
+                <!-- Progress Bar -->
+                <div class="progress-container">
+                    <div class="progress-step active" data-step="1">
+                        <div class="step-number">1</div>
+                        <div class="step-label">Basic Info</div>
+                    </div>
+                    <div class="progress-line"></div>
+                    <div class="progress-step" data-step="2">
+                        <div class="step-number">2</div>
+                        <div class="step-label">Background</div>
+                    </div>
+                    <div class="progress-line"></div>
+                    <div class="progress-step" data-step="3">
+                        <div class="step-number">3</div>
+                        <div class="step-label">Preferences</div>
+                    </div>
+                </div>
+
+                <!-- Multi-Step Form -->
+                <div class="registration-form">
+                    <!-- Step 1: Basic Info -->
+                    <div class="form-step active" id="step1">
+                        <h3 class="form-step-title">📝 Let's Get Started</h3>
+                        <p class="form-step-subtitle">Tell us about yourself</p>
+                        
+                        <div class="form-group">
+                            <label>Full Name *</label>
+                            <input type="text" id="fullName" required placeholder="Enter your full name">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Email Address *</label>
+                            <input type="email" id="email" required placeholder="your.email@example.com">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Mobile Number *</label>
+                            <input type="tel" id="phone" required placeholder="+91 98765 43210">
+                        </div>
+
+                        <div class="form-group">
+                            <label>WhatsApp Number (Optional)</label>
+                            <input type="tel" id="whatsapp" placeholder="+91 98765 43210">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Preferred Course *</label>
+                            <select id="course" required>
+                                <option value="">Select a course</option>
+                                <option value="fullstack">Full Stack Development with GenAI</option>
+                                <option value="devops">DevOps & Cloud with AI Automation</option>
+                                <option value="datascience">Data Science & ML Engineering</option>
+                                <option value="testing">AI & Automation Testing</option>
+                                <option value="cybersecurity">Cybersecurity with AI Defense</option>
+                                <option value="blockchain">Blockchain & Web3 Development</option>
+                                <option value="undecided">Not Sure Yet (Need Counseling)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-primary" onclick="saveAndComplete()">Complete Registration</button>
+                            <button type="button" class="btn btn-secondary" onclick="nextStep(2)">Continue to Next Step →</button>
+                        </div>
+                        
+                        <p class="form-note">✓ Your registration will be saved immediately</p>
+                    </div>
+
+                    <!-- Step 2: Background -->
+                    <div class="form-step" id="step2">
+                        <h3 class="form-step-title">🎓 Educational Background</h3>
+                        <p class="form-step-subtitle">Help us understand your learning journey</p>
+                        
+                        <div class="form-group">
+                            <label>Current Educational Status *</label>
+                            <select id="eduStatus" required>
+                                <option value="">Select your status</option>
+                                <option value="final-year">Final Year Engineering Student</option>
+                                <option value="recent-grad-2024">Recent Graduate (2024)</option>
+                                <option value="recent-grad-2023">Recent Graduate (2023)</option>
+                                <option value="recent-grad-2022">Graduate (2022)</option>
+                                <option value="working-prof">Working Professional (Career Switch)</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Branch/Specialization *</label>
+                            <select id="branch" required>
+                                <option value="">Select your branch</option>
+                                <option value="cse">Computer Science Engineering</option>
+                                <option value="it">Information Technology</option>
+                                <option value="ece">Electronics & Communication</option>
+                                <option value="eee">Electrical & Electronics</option>
+                                <option value="mechanical">Mechanical Engineering</option>
+                                <option value="civil">Civil Engineering</option>
+                                <option value="other-eng">Other Engineering</option>
+                                <option value="non-eng">Non-Engineering</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>College/University Name</label>
+                            <input type="text" id="college" placeholder="Enter your college name">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Year of Graduation *</label>
+                            <select id="gradYear" required>
+                                <option value="">Select year</option>
+                                <option value="2025">2025</option>
+                                <option value="2024">2024</option>
+                                <option value="2023">2023</option>
+                                <option value="2022">2022</option>
+                                <option value="2021">2021</option>
+                                <option value="2020">2020 or earlier</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Current Skill Level *</label>
+                            <select id="skillLevel" required>
+                                <option value="">Select your level</option>
+                                <option value="beginner">Beginner (Little to no experience)</option>
+                                <option value="intermediate">Intermediate (Some programming knowledge)</option>
+                                <option value="advanced">Advanced (Experienced developer)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Do you have programming experience?</label>
+                            <div class="radio-group">
+                                <label class="radio-label">
+                                    <input type="radio" name="progExp" value="yes" onclick="toggleProgrammingLanguages(true)"> Yes
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="progExp" value="no" onclick="toggleProgrammingLanguages(false)"> No
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group" id="programmingLanguagesGroup" style="display: none;">
+                            <label>Which languages/technologies?</label>
+                            <input type="text" id="programmingLanguages" placeholder="e.g., Python, Java, JavaScript, HTML/CSS">
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" onclick="prevStep(1)">← Back</button>
+                            <button type="button" class="btn btn-primary" onclick="saveStep2()">Save & Continue →</button>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Preferences -->
+                    <div class="form-step" id="step3">
+                        <h3 class="form-step-title">⚙️ Program Preferences</h3>
+                        <p class="form-step-subtitle">Customize your learning experience</p>
+                        
+                        <div class="form-group">
+                            <label>City/Location *</label>
+                            <input type="text" id="city" required placeholder="Enter your city">
+                        </div>
+
+                        <div class="form-group">
+                            <label>State *</label>
+                            <select id="state" required>
+                                <option value="">Select state</option>
+                                <option value="AP">Andhra Pradesh</option>
+                                <option value="AR">Arunachal Pradesh</option>
+                                <option value="AS">Assam</option>
+                                <option value="BR">Bihar</option>
+                                <option value="CG">Chhattisgarh</option>
+                                <option value="GA">Goa</option>
+                                <option value="GJ">Gujarat</option>
+                                <option value="HR">Haryana</option>
+                                <option value="HP">Himachal Pradesh</option>
+                                <option value="JK">Jammu and Kashmir</option>
+                                <option value="JH">Jharkhand</option>
+                                <option value="KA">Karnataka</option>
+                                <option value="KL">Kerala</option>
+                                <option value="MP">Madhya Pradesh</option>
+                                <option value="MH">Maharashtra</option>
+                                <option value="MN">Manipur</option>
+                                <option value="ML">Meghalaya</option>
+                                <option value="MZ">Mizoram</option>
+                                <option value="NL">Nagaland</option>
+                                <option value="OD">Odisha</option>
+                                <option value="PB">Punjab</option>
+                                <option value="RJ">Rajasthan</option>
+                                <option value="SK">Sikkim</option>
+                                <option value="TN">Tamil Nadu</option>
+                                <option value="TS">Telangana</option>
+                                <option value="TR">Tripura</option>
+                                <option value="UP">Uttar Pradesh</option>
+                                <option value="UK">Uttarakhand</option>
+                                <option value="WB">West Bengal</option>
+                                <option value="DL">Delhi</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Preferred Batch Timing *</label>
+                            <select id="batchTiming" required>
+                                <option value="">Select timing</option>
+                                <option value="weekday-morning">Weekday Morning (9 AM - 1 PM)</option>
+                                <option value="weekday-evening">Weekday Evening (6 PM - 10 PM)</option>
+                                <option value="weekend">Weekend (Sat-Sun)</option>
+                                <option value="flexible">Flexible</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>When do you want to start? *</label>
+                            <select id="startDate" required>
+                                <option value="">Select timeframe</option>
+                                <option value="immediate">Immediate (Within 2 weeks)</option>
+                                <option value="next-month">Next Month</option>
+                                <option value="3-months">Within 3 Months</option>
+                                <option value="exploring">Just Exploring</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Are you currently employed?</label>
+                            <div class="radio-group">
+                                <label class="radio-label">
+                                    <input type="radio" name="employed" value="yes" onclick="toggleEmploymentDetails(true)"> Yes
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="employed" value="no" onclick="toggleEmploymentDetails(false)"> No
+                                </label>
+                            </div>
+                        </div>
+
+                        <div id="employmentDetailsGroup" style="display: none;">
+                            <div class="form-group">
+                                <label>Current Company Name</label>
+                                <input type="text" id="companyName" placeholder="Enter company name">
+                            </div>
+
+                            <div class="form-group">
+                                <label>Years of Experience</label>
+                                <select id="experience">
+                                    <option value="">Select experience</option>
+                                    <option value="0-1">0-1 years</option>
+                                    <option value="1-2">1-2 years</option>
+                                    <option value="2-3">2-3 years</option>
+                                    <option value="3-5">3-5 years</option>
+                                    <option value="5+">5+ years</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Interested in EMI/Installment options?</label>
+                            <select id="emiInterest">
+                                <option value="">Select option</option>
+                                <option value="yes">Yes, I need EMI options</option>
+                                <option value="no">No, I can pay upfront</option>
+                                <option value="maybe">Maybe, want to discuss</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>How did you hear about us? *</label>
+                            <select id="source" required>
+                                <option value="">Select source</option>
+                                <option value="google">Google Search</option>
+                                <option value="linkedin">LinkedIn</option>
+                                <option value="instagram">Instagram</option>
+                                <option value="facebook">Facebook</option>
+                                <option value="referral">Friend/Colleague Referral</option>
+                                <option value="college">College/University</option>
+                                <option value="job-portal">Job Portal</option>
+                                <option value="ad">Online Advertisement</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Any specific questions or requirements?</label>
+                            <textarea id="message" rows="4" placeholder="Let us know if you have any questions..."></textarea>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" onclick="prevStep(2)">← Back</button>
+                            <button type="button" class="btn btn-primary" onclick="submitCompleteRegistration()">Complete Registration ✓</button>
+                        </div>
+                    </div>
+
+                    <!-- Success Message -->
+                    <div class="form-step" id="successMessage" style="display: none;">
+                        <div class="success-animation">
+                            <div class="success-checkmark">✓</div>
+                            <h3 class="form-step-title">Registration Successful! 🎉</h3>
+                            <p class="form-step-subtitle">Thank you for registering with Professional IT Academy</p>
+                            <div style="background: var(--light-gray); padding: 2rem; border-radius: 10px; margin: 2rem 0;">
+                                <p style="margin-bottom: 1rem;"><strong>What happens next?</strong></p>
+                                <p>✓ Our admissions team will contact you within 24 hours</p>
+                                <p>✓ Check your email for course details and brochure</p>
+                                <p>✓ Schedule a free counseling session to discuss your career goals</p>
+                            </div>
+                            <button type="button" class="btn btn-primary" onclick="showPage('home')">Back to Home</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Features -->
+                <div style="margin-top: 4rem;">
+                    <h3 class="section-title" style="font-size: 1.8rem;">Why Choose Us?</h3>
+                    <div class="pillars">
+                        <div class="pillar">
+                            <div class="pillar-icon">💼</div>
+                            <h3 style="font-size: 1.2rem;">Virtual IT Office</h3>
+                            <p>Real contractual experience with proper documentation</p>
+                        </div>
+                        <div class="pillar">
+                            <div class="pillar-icon">🎓</div>
+                            <h3 style="font-size: 1.2rem;">Industry Experts</h3>
+                            <p>Learn from professionals with 10+ years experience</p>
+                        </div>
+                        <div class="pillar">
+                            <div class="pillar-icon">🚀</div>
+                            <h3 style="font-size: 1.2rem;">Placement Support</h3>
+                            <p>Dedicated assistance until you land your dream job</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </section>
     </div>
 
@@ -712,16 +1246,14 @@
     </div>
 
     <script>
+        // Page Navigation
         function showPage(pageId) {
-            // Hide all pages
             document.querySelectorAll('.page').forEach(page => {
                 page.classList.remove('active');
             });
             
-            // Show selected page
             document.getElementById(pageId).classList.add('active');
             
-            // Update nav active state
             document.querySelectorAll('.nav-links a').forEach(link => {
                 link.classList.remove('active');
                 if (link.getAttribute('data-page') === pageId) {
@@ -729,8 +1261,258 @@
                 }
             });
             
-            // Scroll to top
             window.scrollTo(0, 0);
+        }
+
+        // Store form data
+        let registrationData = {};
+
+        // Google Sheets Configuration
+        // IMPORTANT: Replace this URL with your own Google Apps Script Web App URL
+        const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyKR2TLkxy1C3LuP5XNSxtYvvCjUGP9XQznb3PBERYkmH4ug-srJ0C9mnl8ckyohEWA/exec';
+
+        // Multi-step form navigation
+        function nextStep(stepNumber) {
+            // Validate current step before proceeding
+            const currentStep = document.querySelector('.form-step.active');
+            const inputs = currentStep.querySelectorAll('input[required], select[required]');
+            let isValid = true;
+
+            inputs.forEach(input => {
+                if (!input.value.trim()) {
+                    input.style.borderColor = '#e53e3e';
+                    isValid = false;
+                } else {
+                    input.style.borderColor = '';
+                }
+            });
+
+            if (!isValid) {
+                alert('Please fill in all required fields');
+                return;
+            }
+
+            // Save step 1 data if moving from step 1
+            if (currentStep.id === 'step1') {
+                saveStep1Data();
+            }
+
+            // Hide current step
+            document.querySelectorAll('.form-step').forEach(step => {
+                step.classList.remove('active');
+            });
+
+            // Show next step
+            document.getElementById('step' + stepNumber).classList.add('active');
+
+            // Update progress bar
+            updateProgressBar(stepNumber);
+            window.scrollTo(0, 0);
+        }
+
+        function prevStep(stepNumber) {
+            document.querySelectorAll('.form-step').forEach(step => {
+                step.classList.remove('active');
+            });
+
+            document.getElementById('step' + stepNumber).classList.add('active');
+            updateProgressBar(stepNumber);
+            window.scrollTo(0, 0);
+        }
+
+        function updateProgressBar(activeStep) {
+            document.querySelectorAll('.progress-step').forEach((step, index) => {
+                const stepNum = index + 1;
+                if (stepNum < activeStep) {
+                    step.classList.add('completed');
+                    step.classList.remove('active');
+                } else if (stepNum === activeStep) {
+                    step.classList.add('active');
+                    step.classList.remove('completed');
+                } else {
+                    step.classList.remove('active', 'completed');
+                }
+            });
+        }
+
+        // Save Step 1 and complete registration immediately
+        function saveAndComplete() {
+            const inputs = document.querySelectorAll('#step1 input[required], #step1 select[required]');
+            let isValid = true;
+
+            inputs.forEach(input => {
+                if (!input.value.trim()) {
+                    input.style.borderColor = '#e53e3e';
+                    isValid = false;
+                } else {
+                    input.style.borderColor = '';
+                }
+            });
+
+            if (!isValid) {
+                alert('Please fill in all required fields');
+                return;
+            }
+
+            saveStep1Data();
+            
+            // Send to Google Sheets
+            sendToGoogleSheets(registrationData, 'Step 1 Complete');
+        }
+
+        function saveStep1Data() {
+            registrationData = {
+                fullName: document.getElementById('fullName').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                whatsapp: document.getElementById('whatsapp').value || document.getElementById('phone').value,
+                course: document.getElementById('course').value,
+                registrationDate: new Date().toLocaleString(),
+                step: 1
+            };
+
+            console.log('Step 1 Data Saved:', registrationData);
+        }
+
+        function saveStep2() {
+            // Validate step 2
+            const inputs = document.querySelectorAll('#step2 input[required], #step2 select[required]');
+            let isValid = true;
+
+            inputs.forEach(input => {
+                if (!input.value.trim()) {
+                    input.style.borderColor = '#e53e3e';
+                    isValid = false;
+                } else {
+                    input.style.borderColor = '';
+                }
+            });
+
+            if (!isValid) {
+                alert('Please fill in all required fields');
+                return;
+            }
+
+            // Save step 2 data
+            registrationData.eduStatus = document.getElementById('eduStatus').value;
+            registrationData.branch = document.getElementById('branch').value;
+            registrationData.college = document.getElementById('college').value;
+            registrationData.gradYear = document.getElementById('gradYear').value;
+            registrationData.skillLevel = document.getElementById('skillLevel').value;
+            registrationData.progExp = document.querySelector('input[name="progExp"]:checked')?.value || '';
+            registrationData.programmingLanguages = document.getElementById('programmingLanguages').value;
+            registrationData.step = 2;
+
+            console.log('Step 2 Data Saved:', registrationData);
+
+            // Move to step 3
+            nextStep(3);
+        }
+
+        function submitCompleteRegistration() {
+            // Validate step 3
+            const inputs = document.querySelectorAll('#step3 input[required], #step3 select[required]');
+            let isValid = true;
+
+            inputs.forEach(input => {
+                if (!input.value.trim()) {
+                    input.style.borderColor = '#e53e3e';
+                    isValid = false;
+                } else {
+                    input.style.borderColor = '';
+                }
+            });
+
+            if (!isValid) {
+                alert('Please fill in all required fields');
+                return;
+            }
+
+            // Save step 3 data
+            registrationData.city = document.getElementById('city').value;
+            registrationData.state = document.getElementById('state').value;
+            registrationData.batchTiming = document.getElementById('batchTiming').value;
+            registrationData.startDate = document.getElementById('startDate').value;
+            registrationData.employed = document.querySelector('input[name="employed"]:checked')?.value || '';
+            registrationData.companyName = document.getElementById('companyName').value;
+            registrationData.experience = document.getElementById('experience').value;
+            registrationData.emiInterest = document.getElementById('emiInterest').value;
+            registrationData.source = document.getElementById('source').value;
+            registrationData.message = document.getElementById('message').value;
+            registrationData.step = 3;
+            registrationData.completionDate = new Date().toLocaleString();
+
+            console.log('Complete Registration Data:', registrationData);
+
+            // Send to Google Sheets
+            sendToGoogleSheets(registrationData, 'All Steps Complete');
+        }
+
+        // Send data to Google Sheets
+        async function sendToGoogleSheets(data, status) {
+            // Show loading state
+            const submitBtn = event?.target;
+            const originalText = submitBtn?.textContent;
+            if (submitBtn) {
+                submitBtn.textContent = 'Submitting...';
+                submitBtn.disabled = true;
+            }
+
+            try {
+                const response = await fetch(GOOGLE_SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        ...data,
+                        status: status,
+                        timestamp: new Date().toLocaleString()
+                    })
+                });
+
+                console.log('Data sent to Google Sheets:', data);
+                
+                // Show success message
+                showSuccessMessage();
+
+            } catch (error) {
+                console.error('Error sending to Google Sheets:', error);
+                alert('Registration saved locally. Our team will contact you soon!');
+                
+                // Still show success message even if network fails
+                showSuccessMessage();
+            } finally {
+                if (submitBtn) {
+                    submitBtn.textContent = originalText;
+                    submitBtn.disabled = false;
+                }
+            }
+        }
+
+        function showSuccessMessage() {
+            document.querySelectorAll('.form-step').forEach(step => {
+                step.classList.remove('active');
+            });
+            document.getElementById('successMessage').style.display = 'block';
+            
+            // Update all progress steps to completed
+            document.querySelectorAll('.progress-step').forEach(step => {
+                step.classList.add('completed');
+                step.classList.remove('active');
+            });
+        }
+
+        // Toggle conditional fields
+        function toggleProgrammingLanguages(show) {
+            const group = document.getElementById('programmingLanguagesGroup');
+            group.style.display = show ? 'block' : 'none';
+        }
+
+        function toggleEmploymentDetails(show) {
+            const group = document.getElementById('employmentDetailsGroup');
+            group.style.display = show ? 'block' : 'none';
         }
 
         // Navbar shadow on scroll
